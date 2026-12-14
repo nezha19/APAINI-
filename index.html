@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8dce5">
+<title>For You, With Love ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Parisienne&display=swap');
+:root{--pink:#f6dce5;--pink2:#efbdcd;--cream:#fff8ed;--paper:#fffdf7;--green:#dcebdc;--ink:#65534d;--rose:#bd687c;--gold:#c9a878}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 15%,#fff8ef 0 8%,transparent 32%),radial-gradient(circle at 85% 80%,#e8e1f7 0 8%,transparent 30%),linear-gradient(135deg,#f8dce5,#fff0df 52%,#e4efdf);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+#musicFrame{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-10px;bottom:-10px}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.float{position:absolute;bottom:-40px;color:#d98ca2;opacity:.35;animation:floatUp linear infinite}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+.screen{position:relative;z-index:1;min-height:100svh;display:none;align-items:center;justify-content:center;padding:34px 18px}
+.screen.active{display:flex;animation:fade .7s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.wrap{width:min(900px,100%);text-align:center}
+.eyebrow{letter-spacing:.2em;text-transform:uppercase;font-size:.7rem;color:#a87982}
+h1,h2{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:clamp(2.2rem,6vw,4.1rem);margin:.3em 0;color:#8e5968}
+.sub{font-size:.95rem;line-height:1.7;color:#8b7771}
+.envelope-stage{position:relative;width:min(440px,88vw);height:290px;margin:34px auto 22px;filter:drop-shadow(0 18px 22px #946c6b28)}
+.envelope{position:absolute;inset:28px 0 0;background:linear-gradient(145deg,#fffaf0,#f2e4d1);border:1px solid #d7c4a7;border-radius:5px;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,transparent 49.7%,#e6d5bd 50%,transparent 50.5%),linear-gradient(220deg,transparent 49.7%,#e6d5bd 50%,transparent 50.5%);opacity:.8}
+.env-flap{position:absolute;left:0;right:0;top:28px;height:190px;background:linear-gradient(160deg,#fffdf6,#f4e8d8);clip-path:polygon(0 0,100% 0,50% 100%);border-top:1px solid #e1d1bb;z-index:2}
+.env-front{position:absolute;inset:28px 0 0;clip-path:polygon(0 100%,0 0,50% 60%,100% 0,100% 100%);background:linear-gradient(135deg,#f8eddd,#fff9ed);z-index:3}
+.stamp{position:absolute;right:28px;top:48px;width:48px;height:58px;border:2px dotted #c98e9a;background:#f8e0e5;display:grid;place-items:center;color:#c47788;font-size:1.3rem;z-index:4;transform:rotate(4deg)}
+.botanical{position:absolute;left:18px;top:48px;color:#9ca77e;font-size:2.1rem;z-index:4;transform:rotate(-22deg)}
+.to{position:absolute;right:24px;top:190px;z-index:4;width:190px;text-align:right;font-family:'Playfair Display',serif;font-size:1.08rem;color:#816a5c;transform:rotate(2deg);text-shadow:0 1px 0 #fffaf0}
+.arrow,.primary{border:0;border-radius:999px;padding:13px 25px;background:#d9879d;color:white;box-shadow:0 8px 18px #c77b9133;transition:.25s}
+.arrow:hover,.primary:hover{transform:translateY(-3px);background:#c8758d}
+.small-note{font-size:.78rem;color:#a48a83;margin-top:14px}
+.seal{position:absolute;z-index:5;left:50%;top:55%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e66c6c,#a91f2b 70%);color:#fff;display:grid;place-items:center;font-size:1.8rem;box-shadow:0 5px 10px #7e273544}
+#screen2 .envelope{background:linear-gradient(145deg,#fffaf3,#f2e7dc)}
+#screen2 .env-flap{height:190px}
+.open-label{position:absolute;z-index:6;bottom:-22px;left:50%;transform:translateX(-50%);border:0;background:#fff9ef;color:#a55e70;padding:10px 25px;border-radius:30px;box-shadow:0 5px 15px #76504a22;font-family:'Playfair Display',serif;font-style:italic}
+.letter-shell{width:min(760px,100%);margin:auto;max-height:78svh;overflow:auto;text-align:left;background:var(--paper);border:1px solid #eadcc8;box-shadow:0 20px 55px #80645a25;border-radius:5px;padding:clamp(24px,6vw,58px);position:relative;scrollbar-color:#e5b8c4 #fff8ef;scrollbar-width:thin}
+.letter-shell:before{content:"";position:absolute;inset:12px;border:1px solid #ead9c7;pointer-events:none}
+.letter-inner{position:relative;z-index:1}
+.letter-date{text-align:right;font-family:'Playfair Display',serif;font-style:italic;color:#9b7d6d;margin-bottom:28px}
+.letter-title{font-family:'Parisienne',cursive;font-size:clamp(2rem,5vw,3rem);color:#b66c80;margin:0 0 22px}
+.letter-body{font-family:'Playfair Display',serif;font-size:clamp(1rem,2.2vw,1.12rem);line-height:1.95;color:#65554f}
+.letter-body p{margin:0 0 17px;text-indent:1.4em}
+.signature{text-align:right;margin-top:34px;font-family:'Playfair Display',serif;font-style:italic;line-height:1.8}
+.signature strong{display:block;font-family:'Parisienne',cursive;font-size:2rem;color:#b66c80;font-weight:400}
+.letter-controls{display:flex;justify-content:center;gap:12px;margin:22px 0 0}
+.secondary{border:1px solid #d9b7b2;border-radius:999px;padding:11px 24px;background:#fffaf3;color:#9b6471}
+.final-paper{width:min(760px,100%);min-height:330px;margin:25px auto;background:#fffaf0;border:1px solid #e6d6bd;box-shadow:0 18px 45px #866b6025;display:flex;align-items:center;justify-content:center;position:relative;padding:40px 20px;overflow:hidden}
+.final-paper:before{content:"";position:absolute;inset:14px;border:1px solid #e4cdb0}
+.roses{position:absolute;color:#d58c9b;font-size:2rem;letter-spacing:.2rem;opacity:.85}
+.roses.top{top:25px}.roses.bottom{bottom:25px}
+.names{font-family:'Parisienne',cursive;font-size:clamp(3rem,9vw,5.5rem);color:#a86d78;position:relative;z-index:1}
+.names span{display:block;font-family:'Playfair Display',serif;font-size:.95rem;letter-spacing:.25em;text-transform:uppercase;color:#a58c76;margin-top:10px}
+.close-wrap{margin-top:24px}
+#screen3{align-items:flex-start;padding-top:7vh;padding-bottom:7vh}
+#screen4 .wrap{max-width:850px}
+.hidden{display:none!important}
+@media(max-width:520px){#musicDock{right:8px;bottom:8px;gap:6px;padding:7px}#musicFrame{width:112px!important;height:63px!important}#musicButton{padding:8px 10px!important;font-size:.78rem}.envelope-stage{height:245px}.env-flap{height:160px}.letter-shell{max-height:76svh;padding:25px 23px}.letter-shell:before{inset:8px}.letter-body{line-height:1.85}.to{font-size:.95rem}.letter-date{font-size:.9rem}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+<div id="musicDock" style="position:fixed;right:14px;bottom:14px;z-index:20;display:flex;align-items:center;gap:9px;background:#fffaf2ef;border:1px solid #e8cbd0;border-radius:18px;padding:9px 12px;box-shadow:0 8px 24px #76504a22;max-width:calc(100vw - 28px)">
+ <span style="color:#a55e70;font-size:1.15rem">♫</span>
+ <span id="musicStatus" style="font-size:.78rem;color:#916775">Musik siap diputar ♡</span>
+ <button id="musicButton" onclick="toggleMusic()" style="border:0;border-radius:999px;padding:8px 12px;background:#d9879d;color:white;font-weight:600">▶ Putar musik</button>
+ <audio id="bgMusic" preload="auto" loop>
+  <source src="music/anniversary.mp3" type="audio/mpeg">
+ </audio>
+</div>
+
+<section class="screen active" id="screen1">
+ <div class="wrap">
+  <div class="eyebrow">A little something for you ♡</div>
+  <div class="envelope-stage">
+   <div class="envelope"></div><div class="env-flap"></div><div class="env-front"></div>
+   <div class="to">To: Srd F. Limbong</div>
+   <div class="stamp">✿</div><div class="botanical">❧</div>
+  </div>
+  <p class="sub">Sebuah surat kecil, dengan banyak rasa di dalamnya.</p>
+  <button class="arrow" onclick="startAndGo()">Lanjutkan&nbsp; →</button>
+  <div class="small-note">made with love, just for you</div>
+ </div>
+</section>
+
+<section class="screen" id="screen2">
+ <div class="wrap">
+  <div class="eyebrow">Something is waiting inside</div>
+  <h1>One little letter ♡</h1>
+  <p class="sub">Ada sesuatu yang ingin aku sampaikan.</p>
+  <div class="envelope-stage">
+   <div class="envelope"></div><div class="env-flap"></div><div class="env-front"></div>
+   <div class="seal">♥</div>
+   <button class="open-label" onclick="openLetter()">open</button>
+  </div>
+  <div class="small-note">tap the heart to open your letter</div>
+ </div>
+</section>
+
+<section class="screen" id="screen3">
+ <div class="wrap">
+  <div class="eyebrow">A letter from my heart</div>
+  <div class="letter-shell" id="letterShell">
+   <div class="letter-inner">
+    <div class="letter-date">Medan, 15 Desember 2026</div>
+    <h2 class="letter-title">Dear hasianku, Sdr. F. Limbong</h2>
+    <div class="letter-body">
+     <p>Selamat tanggal 15 Desember, tondi. ❤️</p>
+     <p>Flashback sedikit ke tahun lalu, di tanggal yang sama, ada sebuah kontak yang kita perpanjang. Yang awalnya katanya cuma untuk “apel pacar”, padahal sebenarnya tidak pernah ada apel-apelan itu, kan, ayangku? Hehehe. Siapa sangka, sesuatu yang awalnya mungkin terlihat sederhana, bahkan tidak pernah kita bayangkan akan menjadi sejauh ini, justru menjadi awal dari perjalanan panjang kita berdua.</p>
+     <p>Maka dari itu, this is the first year of our relationship. <strong>Happy 1st anniversary, sayangku!</strong></p>
+     <p>Nungga salpu be hape tondi sataon. Gak terasa ya, waktu berputar begitu saja, begitu cepat, sampai rasanya adek masih ingin mengulang banyak hal yang pernah kita lewati. Rasanya baru kemarin sayang video call adek saat pendidikan, baru kemarin sayang bercerita tentang hari-hari yang sayang jalani, baru kemarin juga adek menemani sayang melalui layar ketika sayang berada di kapal menuju Papua. Adek masih ingat bagaimana rasanya menunggu kabar sayang, bagaimana senangnya ketika akhirnya bisa mendengar suara sayang setelah seharian tidak berkomunikasi, dan bagaimana sederhananya kebahagiaan adek hanya karena tahu sayang baik-baik saja.</p>
+     <p>Ternyata semuanya sudah satu tahun, ya, sayangku?</p>
+     <p>Satu tahun yang di dalamnya ada begitu banyak cerita. Ada tawa, ada bahagia, ada rindu, ada air mata, ada perbedaan pendapat, bahkan ada hari-hari ketika kita harus belajar memahami satu sama lain dengan lebih sabar. Kita sudah melewati banyak hal, meskipun mungkin belum semuanya berjalan seperti yang kita inginkan. Tapi satu hal yang adek syukuri, sampai hari ini kita masih sama-sama memilih untuk bertahan, memperbaiki, dan melanjutkan perjalanan ini.</p>
+     <p>Sayang, mungkin satu tahun bukanlah waktu yang terlalu lama jika dibandingkan dengan perjalanan hidup yang masih begitu panjang. Tetapi bagi adek, satu tahun ini sudah menyimpan begitu banyak kenangan yang akan selalu adek ingat. Adek belajar bahwa mencintai seseorang bukan hanya tentang bagaimana kita merasa bahagia ketika bersamanya, tetapi juga tentang bagaimana kita tetap berusaha memahami, menghargai, dan menjaga perasaan satu sama lain, bahkan ketika keadaan sedang tidak mudah.</p>
+     <p>Adek mau minta maaf yang sebesar-besarnya, sayang, kalau selama ini adek masih belum bisa menjadi seperti yang sayang harapkan. Maaf kalau terkadang sikap adek masih kekanak-kanakan, kalau perkataan adek pernah menyakiti hati sayang, kalau ada tindakan adek yang membuat sayang sedih, khawatir, kecewa, bahkan sampai menangis. Sungguh, adek tidak pernah ingin menjadi alasan di balik kesedihan sayang. Adek juga masih banyak belajar tentang bagaimana menjadi pasangan yang baik, bagaimana mengerti sayang tanpa harus selalu dijelaskan, dan bagaimana menjaga hati seseorang yang sudah begitu baik kepada adek.</p>
+     <p>Jangan pernah capek manganju adek, ya, tondiku. Ajari adek, ingatkan adek kalau ada yang salah, dan tegur adek kalau memang ada sikap adek yang perlu diperbaiki. Adek mungkin tidak selalu bisa langsung memahami semuanya, tetapi percayalah, adek ingin terus belajar. Adek tidak ingin hanya menjadi seseorang yang hadir dalam kehidupan sayang, tetapi adek ingin menjadi seseorang yang bisa memberikan ketenangan, kebahagiaan, dan rasa aman untuk sayang.</p>
+     <p>Terima kasih banyak adek ucapkan buat yayangku. Terima kasih karena sudah hadir dan menjadi bagian dari kehidupan adek. Terima kasih sudah menemani adek di berbagai keadaan, membantu adek melewati kesulitan, kesusahan, dan kesedihan yang adek rasakan. Terima kasih karena tidak hanya hadir ketika semuanya baik-baik saja, tetapi juga tetap berusaha ada ketika keadaan sedang tidak mudah.</p>
+     <p>Makasih sudah selalu berusaha membahagiakan adek, membuat adek tertawa, membuat hari-hari adek terasa lebih berwarna, dan membuat adek merasa cukup. Terima kasih untuk setiap perhatian kecil yang mungkin bagi sayang sederhana, tetapi punya arti yang begitu besar bagi adek. Terima kasih untuk setiap kabar, setiap panggilan, setiap waktu yang sayang luangkan, dan setiap usaha yang sayang berikan untuk hubungan ini.</p>
+     <p>Mungkin adek tidak selalu mengungkapkannya secara langsung, tetapi adek benar-benar menghargai semua yang sudah sayang lakukan. Adek tahu, sayang juga punya kesibukan, tanggung jawab, lelah, dan persoalan sendiri. Namun, di tengah semua itu, sayang masih berusaha memberikan ruang untuk adek. And I hope you know how much it means to me.</p>
+     <p>Terima kasih sudah menjadi tempat adek bercerita, tempat adek mengadu, tempat adek berbagi hal-hal kecil yang mungkin tidak penting bagi orang lain, tetapi selalu ingin adek ceritakan kepada sayang. Terima kasih sudah membuat adek merasa bahwa adek tidak harus menghadapi semuanya sendirian. Terima kasih untuk kasih sayang yang tidak terhingga itu, tondiku. Semoga adek juga bisa memberikan hal yang sama, bahkan lebih, untuk sayang.</p>
+     <p>Sayang, ada satu hal yang ingin selalu adek sampaikan. Adek bangga sama sayang. Bangga dengan setiap proses yang sayang jalani, dengan setiap perjuangan yang mungkin tidak selalu orang lain lihat, dan dengan semua usaha sayang untuk menjadi pribadi yang lebih baik. Adek tahu perjalanan sayang tidak selalu mudah. Ada banyak hal yang harus sayang hadapi, banyak tanggung jawab yang harus sayang selesaikan, dan mungkin ada saat-saat ketika sayang merasa lelah. Tapi adek berharap sayang tidak pernah meragukan kemampuan diri sendiri.</p>
+     <p>Kalau suatu hari sayang merasa dunia sedang begitu berat, semoga sayang ingat bahwa ada adek yang selalu ingin mendukung sayang. Adek mungkin tidak selalu bisa berada tepat di samping sayang untuk membantu secara langsung, tetapi doa dan dukungan adek akan selalu menyertai sayang. Jangan merasa harus selalu kuat, ya. Sayang juga boleh lelah, boleh mengeluh, boleh bercerita, dan boleh beristirahat. Adek ingin menjadi seseorang yang bisa sayang datangi bukan hanya ketika sayang bahagia, tetapi juga ketika sayang sedang tidak baik-baik saja.</p>
+     <p>Sayang, adek selalu mendoakan agar sayang senantiasa dilindungi di mana pun sayang berada. Semoga setiap langkah sayang dimudahkan, semua urusan dilancarkan, rezeki sayang ditambahkan, kesehatan selalu menyertai, dan segala cita-cita serta harapan sayang satu per satu dapat tercapai. Adek juga selalu mendoakan keluarga sayang, semoga semuanya diberikan kesehatan, kebahagiaan, umur yang panjang, dan keberkahan oleh Tuhan.</p>
+     <p>Adek selalu berdoa, semoga setiap kebaikan yang sayang berikan kepada adek dibalaskan oleh Allah dengan kebaikan yang jauh lebih besar. Semoga segala pengorbanan, kesabaran, dan ketulusan sayang tidak pernah menjadi sesuatu yang sia-sia. Adek ingin melihat sayang tumbuh, berhasil, bahagia, dan mendapatkan kehidupan yang selama ini sayang impikan.</p>
+     <p>Dan kalau boleh adek meminta satu hal lagi, semoga kita selalu diberikan kesempatan untuk tumbuh bersama. Semoga kita tidak hanya merayakan hari jadi seperti hari ini, tetapi juga bisa merayakan banyak tanggal-tanggal berikutnya. Semoga nanti ada lebih banyak cerita yang bisa kita kenang, lebih banyak tempat yang bisa kita kunjungi bersama, lebih banyak mimpi yang bisa kita wujudkan, dan lebih banyak waktu yang bisa kita habiskan tanpa harus dibatasi oleh jarak.</p>
+     <p>Semoga kita cepat ketemu ya, tondiku. Semoga LDR ini cepat berlalu. Jujur, adek juga sering merasa rindu dengan hal-hal sederhana yang mungkin belum bisa kita lakukan sekarang. Ingin bertemu, ingin menghabiskan waktu bersama, ingin bercerita tanpa harus melalui layar, ingin melihat sayang secara langsung, dan ingin menikmati kehadiran satu sama lain tanpa harus menghitung waktu untuk berpisah lagi.</p>
+     <p>Kalau kata lagunya, “LDR pahit tenan.” Hehehehe. Kadang memang begitu rasanya, ya, sayang. Kita harus belajar bersabar dengan jarak, belajar percaya meskipun tidak selalu bisa melihat, dan belajar memahami keadaan masing-masing. Tetapi adek berharap jarak ini bukan menjadi alasan untuk menjauh, melainkan menjadi bagian dari cerita yang suatu hari nanti akan kita kenang sambil tersenyum.</p>
+     <p>Adek tidak tahu bagaimana tepatnya perjalanan kita ke depan. Pasti akan ada banyak hal yang belum kita ketahui, mungkin ada tantangan baru, kesibukan baru, dan keadaan yang tidak selalu sesuai harapan. Namun, adek berharap kita tetap menjadi dua orang yang mau saling menggenggam, saling mendengarkan, dan saling mengusahakan. Jangan sampai kita lupa bahwa hubungan ini bukan tentang siapa yang paling benar atau siapa yang paling banyak berkorban, melainkan tentang bagaimana kita berdua mau berjalan bersama.</p>
+     <p><strong>Happy anniversary yang pertama, haholonganku.</strong></p>
+     <p>Terima kasih sudah menjadi bagian dari satu tahun perjalanan hidup adek. Terima kasih sudah memilih adek, sudah bertahan bersama adek, dan sudah memberikan begitu banyak warna dalam hari-hari adek. Kalau suatu saat nanti kita melihat kembali surat ini, adek berharap kita bisa tersenyum dan berkata bahwa ternyata kita sudah melewati begitu banyak hal bersama.</p>
+     <p>May Allah always protect you, guide you, and bless every step you take. Semoga kita selalu punya alasan untuk saling memilih, bahkan di hari-hari ketika semuanya terasa tidak mudah.</p>
+     <p>I love you so much, haholonganku, cintaku, tondiku, sayangku.</p>
+     <p><strong>With all my love,</strong></p>
+     <p><em>Dari calon istrimu,</em></p>
+     <p><strong>Nezha Iriany</strong></p>
+    </div>
+    <div class="signature">Dari calon istrimu,<strong>Nezha Iriany</strong></div>
+   </div>
+  </div>
+  <div class="letter-controls">
+   <button class="secondary" onclick="backToEnvelope()">Tutup surat</button>
+   <button class="primary" onclick="go('screen4')">Lanjut ♡</button>
+  </div>
+ </div>
+</section>
+
+<section class="screen" id="screen4">
+ <div class="wrap">
+  <div class="eyebrow">Until we meet again</div>
+  <div class="final-paper">
+   <div class="roses top">✿ ❀ ✿ ❀ ✿</div>
+   <div class="names">Fahri dan Nezha<span>one year, countless memories</span></div>
+   <div class="roses bottom">❀ ✿ ❀ ✿ ❀</div>
+  </div>
+  <p class="sub">With love, today and always ♡</p>
+  <div class="close-wrap"><button class="primary" onclick="closeEverything()">Tutup ♡</button></div>
+ </div>
+</section>
+
+<script>
+const music=document.getElementById('bgMusic');
+function go(id){
+ document.querySelectorAll('.screen').forEach(screen=>screen.classList.remove('active'));
+ const target=document.getElementById(id);
+ if(target){target.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+}
+function playMusic(){
+ const status=document.getElementById('musicStatus');
+ const button=document.getElementById('musicButton');
+ const playRequest=music.play();
+ if(playRequest && typeof playRequest.then==='function'){
+  playRequest.then(()=>{
+   status.textContent='Lagu sedang diputar ♡';
+   button.textContent='Ⅱ Jeda musik';
+  }).catch(()=>{
+   status.textContent='Ketuk tombol untuk memutar musik';
+   button.textContent='▶ Putar musik';
+  });
+ }
+}
+function toggleMusic(){
+ if(music.paused){playMusic();}
+ else{
+  music.pause();
+  document.getElementById('musicStatus').textContent='Musik dijeda';
+  document.getElementById('musicButton').textContent='▶ Putar musik';
+ }
+}
+function startAndGo(){
+ playMusic();
+ go('screen2');
+}
+function openLetter(){go('screen3');document.getElementById('letterShell').scrollTop=0;}
+function backToEnvelope(){go('screen2');}
+function closeEverything(){go('screen1');}
+const hearts=document.getElementById('hearts');
+for(let i=0;i<18;i++){const h=document.createElement('span');h.className='float';h.textContent=['♡','♥','✿','·'][i%4];h.style.left=Math.random()*100+'%';h.style.animationDuration=(12+Math.random()*13)+'s';h.style.animationDelay=(-Math.random()*20)+'s';h.style.fontSize=(14+Math.random()*18)+'px';hearts.appendChild(h);}
+
+window.addEventListener('DOMContentLoaded',()=>{
+ // Start from slide 1; the first button click also provides a user gesture for audio.
+ go('screen1');
+});
+</script>
+</body>
+</html>
